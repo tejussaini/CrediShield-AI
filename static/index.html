@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrediShield | Loan default risk</title>
+  <meta name="description" content="CrediShield estimates the chance that a loan applicant will default.">
+  <meta name="theme-color" content="#0B1030">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 280'%3E%3Cpath fill='%23F0B94D' d='M120 8C150 28 190 36 224 36V130C224 200 180 246 120 272 60 246 16 200 16 130V36C50 36 90 28 120 8Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+
+    <!-- LEFT: brand + live result -->
+    <aside class="stage booting" id="stage" data-state="idle">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 240 280" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F8D98A"/>
+              <stop offset="1" stop-color="#D49A28"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#brandGrad)" d="M120 8C150 28 190 36 224 36V130C224 200 180 246 120 272 60 246 16 200 16 130V36C50 36 90 28 120 8Z"/>
+          <path d="M82 144 L108 172 L160 110" fill="none" stroke="#0B1030" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">CrediShield</span>
+      </div>
+
+      <h1>Know the risk before you lend.</h1>
+      <p class="lede">Enter an applicant's details. CrediShield estimates the chance of default and compares it with the model's cut-off.</p>
+
+      <div class="result">
+        <div class="shield-wrap" id="shieldWrap">
+          <div class="ring" id="ring"></div>
+          <svg class="shield" viewBox="0 0 240 280" role="img" aria-label="Risk shield. It fills as the estimated default chance rises.">
+            <defs>
+              <clipPath id="shieldClip">
+                <path d="M120 8C150 28 190 36 224 36V130C224 200 180 246 120 272 60 246 16 200 16 130V36C50 36 90 28 120 8Z"/>
+              </clipPath>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1D2878"/>
+                <stop offset="1" stop-color="#0E1550"/>
+              </linearGradient>
+              <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F8D98A"/>
+                <stop offset="1" stop-color="#C98A1E"/>
+              </linearGradient>
+              <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F0B94D" stop-opacity="0"/>
+                <stop offset="0.7" stop-color="#F0B94D" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#FFE7A8" stop-opacity="0.95"/>
+              </linearGradient>
+            </defs>
+
+            <path class="shield-body" d="M120 8C150 28 190 36 224 36V130C224 200 180 246 120 272 60 246 16 200 16 130V36C50 36 90 28 120 8Z"/>
+
+            <g clip-path="url(#shieldClip)">
+              <g class="level" id="level">
+                <g class="wave wave-b"><path d="M-240 0 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V330 H-240 Z"/></g>
+                <g class="wave wave-a"><path d="M-240 0 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V330 H-240 Z"/></g>
+              </g>
+              <rect class="scan" x="0" y="-40" width="240" height="40"/>
+              <path class="crack" pathLength="1" d="M120 46 L106 92 L130 126 L108 168 L128 206 L116 252"/>
+            </g>
+
+            <path class="rim" pathLength="1" d="M120 8C150 28 190 36 224 36V130C224 200 180 246 120 272 60 246 16 200 16 130V36C50 36 90 28 120 8Z"/>
+
+            <!-- idle / scanning -->
+            <g class="ico ico-lock">
+              <path d="M107 146 V134 a13 13 0 0 1 26 0 V146" fill="none" stroke="#F0B94D" stroke-width="5" stroke-linecap="round"/>
+              <rect x="97" y="146" width="46" height="36" rx="8" fill="#F0B94D"/>
+              <circle cx="120" cy="161" r="4.5" fill="#0B1030"/>
+              <rect x="118" y="162" width="4" height="10" rx="2" fill="#0B1030"/>
+            </g>
+            <!-- low risk -->
+            <g class="ico ico-check">
+              <circle cx="120" cy="150" r="42" fill="rgba(11,16,48,.8)"/>
+              <path pathLength="1" d="M98 152 L113 167 L144 132" fill="none" stroke="#35D69A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- high risk -->
+            <g class="ico ico-x">
+              <circle cx="120" cy="150" r="42" fill="rgba(11,16,48,.8)"/>
+              <path pathLength="1" d="M101 131 L139 169" fill="none" stroke="#FF5D73" stroke-width="10" stroke-linecap="round"/>
+              <path pathLength="1" d="M139 131 L101 169" fill="none" stroke="#FF5D73" stroke-width="10" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="readout">
+          <div class="pct" aria-live="polite"><span id="pctNum">--</span><small>%</small></div>
+          <p class="pct-label">chance of default</p>
+          <p class="chip" id="chip">Waiting for an application</p>
+        </div>
+      </div>
+
+      <div class="gauge" id="gauge">
+        <div class="gauge-track">
+          <div class="gauge-tick" id="tick"><span id="tickLabel">Cut-off</span></div>
+          <div class="gauge-dot" id="dot"></div>
+        </div>
+      </div>
+      <p class="note" id="note">Fill in the application and select Assess risk.</p>
+    </aside>
+
+    <!-- RIGHT: form -->
+    <section class="panel" aria-labelledby="formTitle">
+      <form id="riskForm" novalidate autocomplete="off">
+
+        <div class="form-head">
+          <h2 id="formTitle">Loan application</h2>
+          <div class="samples">
+            <button type="button" class="link" data-sample="low">Try a low-risk example</button>
+            <button type="button" class="link" data-sample="high">Try a high-risk example</button>
+          </div>
+        </div>
+
+        <div class="group" role="group" aria-labelledby="g1">
+          <h3 id="g1">About the applicant</h3>
+          <div class="grid">
+            <div class="field" data-field="person_age">
+              <label for="person_age">Age</label>
+              <div class="control">
+                <input id="person_age" name="person_age" type="number" inputmode="numeric" min="18" max="100" step="1" placeholder="29" class="has-end">
+                <span class="affix end">years</span>
+              </div>
+              <p class="err" data-err="person_age"></p>
+            </div>
+
+            <div class="field" data-field="person_income">
+              <label for="person_income">Annual income</label>
+              <div class="control">
+                <span class="affix start" data-currency>$</span>
+                <input id="person_income" name="person_income" type="number" inputmode="decimal" min="1" step="any" placeholder="60000" class="has-start">
+              </div>
+              <p class="err" data-err="person_income"></p>
+            </div>
+
+            <div class="field" data-field="person_emp_length">
+              <label for="person_emp_length">Time in current job</label>
+              <div class="control">
+                <input id="person_emp_length" name="person_emp_length" type="number" inputmode="decimal" min="0" max="60" step="any" placeholder="4" class="has-end">
+                <span class="affix end">years</span>
+              </div>
+              <p class="err" data-err="person_emp_length"></p>
+            </div>
+
+            <div class="field full" data-field="person_home_ownership">
+              <span class="label" id="lbl-home">Home ownership</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lbl-home">
+                <label><input type="radio" name="person_home_ownership" value="RENT"><span>Rent</span></label>
+                <label><input type="radio" name="person_home_ownership" value="MORTGAGE"><span>Mortgage</span></label>
+                <label><input type="radio" name="person_home_ownership" value="OWN"><span>Own</span></label>
+                <label><input type="radio" name="person_home_ownership" value="OTHER"><span>Other</span></label>
+              </div>
+              <p class="err" data-err="person_home_ownership"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group" role="group" aria-labelledby="g2">
+          <h3 id="g2">The loan</h3>
+          <div class="grid">
+            <div class="field full" data-field="loan_intent">
+              <label for="loan_intent">What is the loan for?</label>
+              <div class="control">
+                <select id="loan_intent" name="loan_intent">
+                  <option value="" selected disabled>Choose a purpose</option>
+                  <option value="PERSONAL">Personal</option>
+                  <option value="EDUCATION">Education</option>
+                  <option value="MEDICAL">Medical</option>
+                  <option value="VENTURE">Business venture</option>
+                  <option value="HOMEIMPROVEMENT">Home improvement</option>
+                  <option value="DEBTCONSOLIDATION">Debt consolidation</option>
+                </select>
+              </div>
+              <p class="err" data-err="loan_intent"></p>
+            </div>
+
+            <div class="field full" data-field="loan_grade">
+              <span class="label" id="lbl-grade">Loan grade <em>A is the strongest</em></span>
+              <div class="grades" role="radiogroup" aria-labelledby="lbl-grade">
+                <label><input type="radio" name="loan_grade" value="A"><span>A</span></label>
+                <label><input type="radio" name="loan_grade" value="B"><span>B</span></label>
+                <label><input type="radio" name="loan_grade" value="C"><span>C</span></label>
+                <label><input type="radio" name="loan_grade" value="D"><span>D</span></label>
+                <label><input type="radio" name="loan_grade" value="E"><span>E</span></label>
+                <label><input type="radio" name="loan_grade" value="F"><span>F</span></label>
+                <label><input type="radio" name="loan_grade" value="G"><span>G</span></label>
+              </div>
+              <p class="err" data-err="loan_grade"></p>
+            </div>
+
+            <div class="field" data-field="loan_amnt">
+              <label for="loan_amnt">Loan amount</label>
+              <div class="control">
+                <span class="affix start" data-currency>$</span>
+                <input id="loan_amnt" name="loan_amnt" type="number" inputmode="decimal" min="1" step="any" placeholder="10000" class="has-start">
+              </div>
+              <p class="err" data-err="loan_amnt"></p>
+            </div>
+
+            <div class="field" data-field="loan_int_rate">
+              <label for="loan_int_rate">Interest rate</label>
+              <div class="control">
+                <input id="loan_int_rate" name="loan_int_rate" type="number" inputmode="decimal" min="0.1" max="40" step="any" placeholder="11.5" class="has-end">
+                <span class="affix end">% a year</span>
+              </div>
+              <p class="err" data-err="loan_int_rate"></p>
+            </div>
+
+            <div class="share full" id="share" data-level="none" aria-live="polite">
+              <span>Loan is <strong id="shareVal">--</strong> of annual income</span>
+              <div class="share-bar"><i id="shareFill"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group" role="group" aria-labelledby="g3">
+          <h3 id="g3">Credit history</h3>
+          <div class="grid">
+            <div class="field" data-field="cb_person_default_on_file">
+              <span class="label" id="lbl-default">Has a past default on file?</span>
+              <div class="seg flag" role="radiogroup" aria-labelledby="lbl-default">
+                <label><input type="radio" name="cb_person_default_on_file" value="N"><span>No</span></label>
+                <label><input type="radio" name="cb_person_default_on_file" value="Y"><span>Yes</span></label>
+              </div>
+              <p class="err" data-err="cb_person_default_on_file"></p>
+            </div>
+
+            <div class="field" data-field="cb_person_cred_hist_length">
+              <label for="cb_person_cred_hist_length">Length of credit history</label>
+              <div class="control">
+                <input id="cb_person_cred_hist_length" name="cb_person_cred_hist_length" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="6" class="has-end">
+                <span class="affix end">years</span>
+              </div>
+              <p class="err" data-err="cb_person_cred_hist_length"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="banner" id="banner" role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="submitBtn">
+            <span class="spin" aria-hidden="true"></span>
+            <span class="btn-label" id="btnLabel">Assess risk</span>
+          </button>
+          <button type="button" class="btn ghost" id="resetBtn">Clear form</button>
+        </div>
+
+        <p class="fineprint">CrediShield gives a statistical estimate to support a decision. It is not a final credit decision.</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
