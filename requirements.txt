@@ -1,8 +1,9 @@
 fastapi
-uvicorn
+uvicorn[standard]
 pandas
 numpy
-scikit-learn
+scikit-learn==1.7.2
+xgboost==3.4.1
 joblib
 pydantic
 python-multipart
